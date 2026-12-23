@@ -1,9 +1,290 @@
 'use strict';
 (() => {
+// Bestehenden Speicherschlüssel bewusst beibehalten, damit keine Daten verloren gehen.
 const KEY='tonwerk-keramik-v1';
+// Öffentlich zugängliche Preisbeispiele; keine automatische Übertragung oder Preisabfrage.
+const PRICE_DATE='23.12.2026';
+const PRICE_CATALOG=[
+  {
+    "id": "ref1",
+    "name": "Raysin 100 weiß",
+    "category": "Gießmasse",
+    "supplier": "Rayher",
+    "unit": "kg",
+    "packageQty": 1,
+    "packageCost": 7.49,
+    "source": "https://www.rayher.com/de/giessen-modellieren/raysin/raysin-giesspulver",
+    "detail": ""
+  },
+  {
+    "id": "ref2",
+    "name": "Raysin 100 weiß",
+    "category": "Gießmasse",
+    "supplier": "Rayher",
+    "unit": "kg",
+    "packageQty": 4,
+    "packageCost": 21.95,
+    "source": "https://www.rayher.com/de/giessen-modellieren/raysin/raysin-giesspulver",
+    "detail": ""
+  },
+  {
+    "id": "ref3",
+    "name": "Raysin 100 weiß",
+    "category": "Gießmasse",
+    "supplier": "Rayher",
+    "unit": "kg",
+    "packageQty": 10,
+    "packageCost": 45,
+    "source": "https://www.rayher.com/de/giesspulver-raysin-100-34474102",
+    "detail": ""
+  },
+  {
+    "id": "ref4",
+    "name": "Raysin 100 weiß",
+    "category": "Gießmasse",
+    "supplier": "Rayher",
+    "unit": "kg",
+    "packageQty": 25,
+    "packageCost": 99.95,
+    "source": "https://www.rayher.com/de/giessen-modellieren/raysin",
+    "detail": "Regulärer Preis (kein Aktionspreis)."
+  },
+  {
+    "id": "ref5",
+    "name": "Raysin 200 weiß",
+    "category": "Gießmasse",
+    "supplier": "Rayher",
+    "unit": "kg",
+    "packageQty": 1,
+    "packageCost": 8.49,
+    "source": "https://www.rayher.com/de/giessen-modellieren/raysin/raysin-giesspulver",
+    "detail": ""
+  },
+  {
+    "id": "ref6",
+    "name": "Raysin 200 weiß",
+    "category": "Gießmasse",
+    "supplier": "Rayher",
+    "unit": "kg",
+    "packageQty": 4,
+    "packageCost": 24.95,
+    "source": "https://www.rayher.com/de/giessen-modellieren/raysin/raysin-giesspulver",
+    "detail": ""
+  },
+  {
+    "id": "ref7",
+    "name": "Raysin 200 weiß",
+    "category": "Gießmasse",
+    "supplier": "Rayher",
+    "unit": "kg",
+    "packageQty": 10,
+    "packageCost": 52.95,
+    "source": "https://www.rayher.com/de/giesspulver-raysin-200-34475102",
+    "detail": ""
+  },
+  {
+    "id": "ref8",
+    "name": "Raysin 200 weiß",
+    "category": "Gießmasse",
+    "supplier": "Rayher",
+    "unit": "kg",
+    "packageQty": 25,
+    "packageCost": 129.95,
+    "source": "https://www.rayher.com/de/giessen-modellieren/raysin",
+    "detail": "Regulärer Preis (kein Aktionspreis)."
+  },
+  {
+    "id": "ref9",
+    "name": "Raysin 250 schwarz",
+    "category": "Gießmasse",
+    "supplier": "Rayher",
+    "unit": "kg",
+    "packageQty": 1,
+    "packageCost": 9.99,
+    "source": "https://www.rayher.com/de/giessen-modellieren/raysin/raysin-giesspulver",
+    "detail": ""
+  },
+  {
+    "id": "ref10",
+    "name": "Raysin 250 schwarz",
+    "category": "Gießmasse",
+    "supplier": "Rayher",
+    "unit": "kg",
+    "packageQty": 4,
+    "packageCost": 29.95,
+    "source": "https://www.rayher.com/de/giessen-modellieren/raysin/raysin-giesspulver",
+    "detail": ""
+  },
+  {
+    "id": "ref11",
+    "name": "Keracraft Gießpulver",
+    "category": "Gießmasse",
+    "supplier": "Keracraft",
+    "unit": "kg",
+    "packageQty": 1,
+    "packageCost": 9.99,
+    "source": "https://www.keracraft.de/products/giesspulver-testverpackung",
+    "detail": ""
+  },
+  {
+    "id": "ref12",
+    "name": "Keracraft Gießpulver",
+    "category": "Gießmasse",
+    "supplier": "Keracraft",
+    "unit": "kg",
+    "packageQty": 4.5,
+    "packageCost": 19.99,
+    "source": "https://www.keracraft.de/products/keracraft%C2%AE-giesspulver",
+    "detail": ""
+  },
+  {
+    "id": "ref13",
+    "name": "Keracraft Purecast",
+    "category": "Gießmasse",
+    "supplier": "Keracraft",
+    "unit": "kg",
+    "packageQty": 1,
+    "packageCost": 12.99,
+    "source": "https://www.keracraft.de/products/purecast-giesspulver-testverpackung",
+    "detail": ""
+  },
+  {
+    "id": "ref14",
+    "name": "KeraFlott weiß",
+    "category": "Gießmasse",
+    "supplier": "DSBO24",
+    "unit": "kg",
+    "packageQty": 5,
+    "packageCost": 29.4,
+    "source": "https://www.dsbo24.de/products/giessmasse-keraflott-5-kg-weiss",
+    "detail": ""
+  },
+  {
+    "id": "ref15",
+    "name": "KeraFlott weiß",
+    "category": "Gießmasse",
+    "supplier": "Creative4Fun",
+    "unit": "kg",
+    "packageQty": 1,
+    "packageCost": 9.99,
+    "source": "https://creative4fun.de/Basteln/Giessen-Formen/Keraflott-Giessmasse-1kg-Beutel-weiss.html",
+    "detail": ""
+  },
+  {
+    "id": "ref16",
+    "name": "Jesmonite AC100 (Set)",
+    "category": "Gießmasse",
+    "supplier": "Gigacrea",
+    "unit": "kg",
+    "packageQty": 3.5,
+    "packageCost": 39.95,
+    "source": "https://gigacrea.com/product/ac100-sets/",
+    "detail": "Set aus 2,5 kg Pulver und 1 kg Flüssigkeit; Verbrauch als Gesamtmischung nach Gewicht erfassen."
+  },
+  {
+    "id": "ref17",
+    "name": "Jesmonite AC100 (Set)",
+    "category": "Gießmasse",
+    "supplier": "Gigacrea",
+    "unit": "kg",
+    "packageQty": 7,
+    "packageCost": 74.95,
+    "source": "https://gigacrea.com/product/ac100-sets/",
+    "detail": "Set aus 5 kg Pulver und 2 kg Flüssigkeit; Verbrauch als Gesamtmischung nach Gewicht erfassen."
+  },
+  {
+    "id": "ref18",
+    "name": "Farbpigment (Farbe nach Wahl)",
+    "category": "Pigmente / Farbe",
+    "supplier": "Rayher",
+    "unit": "ml",
+    "packageQty": 20,
+    "packageCost": 4.79,
+    "source": "https://www.rayher.com/de/giessen-modellieren/raysin/farbpigmente",
+    "detail": "Gebinde nach Volumen; nicht ohne bekannte Dichte in Gramm umrechnen."
+  },
+  {
+    "id": "ref19",
+    "name": "Color Drops (Farbe nach Wahl)",
+    "category": "Pigmente / Farbe",
+    "supplier": "Rayher",
+    "unit": "ml",
+    "packageQty": 25,
+    "packageCost": 4.99,
+    "source": "https://www.rayher.com/de/giessen-modellieren/raysin/farbpigmente",
+    "detail": ""
+  },
+  {
+    "id": "ref20",
+    "name": "Schutzbeschichtung seidenmatt",
+    "category": "Versiegelung",
+    "supplier": "Rayher",
+    "unit": "ml",
+    "packageQty": 250,
+    "packageCost": 18.99,
+    "source": "https://www.rayher.com/de/schutz-fur-raysin-und-beton",
+    "detail": ""
+  },
+  {
+    "id": "ref21",
+    "name": "Imprägnierung unsichtbar",
+    "category": "Versiegelung",
+    "supplier": "Rayher",
+    "unit": "ml",
+    "packageQty": 250,
+    "packageCost": 14.99,
+    "source": "https://www.rayher.com/de/schutz-fur-raysin-und-beton",
+    "detail": ""
+  },
+  {
+    "id": "ref22",
+    "name": "Imprägnierung Intensiv seidenglänzend",
+    "category": "Versiegelung",
+    "supplier": "Rayher",
+    "unit": "ml",
+    "packageQty": 250,
+    "packageCost": 14.99,
+    "source": "https://www.rayher.com/de/schutz-fur-raysin-und-beton",
+    "detail": ""
+  },
+  {
+    "id": "ref23",
+    "name": "Klarlack Intensivschutz matt",
+    "category": "Versiegelung",
+    "supplier": "Rayher",
+    "unit": "ml",
+    "packageQty": 150,
+    "packageCost": 9.99,
+    "source": "https://www.rayher.com/de/schutz-fur-raysin-und-beton",
+    "detail": ""
+  },
+  {
+    "id": "ref24",
+    "name": "Silikonform ovale Schale",
+    "category": "Form / Zubehör",
+    "supplier": "Gigacrea",
+    "unit": "Stk",
+    "packageQty": 1,
+    "packageCost": 5.99,
+    "source": "https://gigacrea.com/product/ac100-sets/",
+    "detail": "Mehrfach verwendbar: anteiligen Formenverschleiß als freie Kostenposition kalkulieren, nicht die ganze Form pro Charge verbrauchen."
+  },
+  {
+    "id": "ref25",
+    "name": "Kraftkarton Fensterschachtel 10,5 × 10,5 × 2,5 cm",
+    "category": "Verpackung",
+    "supplier": "Natürlich Verpacken",
+    "unit": "Stk",
+    "packageQty": 10,
+    "packageCost": 9.99,
+    "source": "https://www.natuerlich-verpacken.de/Schachtel-mit-Fenster-Klappdeckel-Kraftkarton-105x105-mm-10er-kaufen",
+    "detail": ""
+  }
+];
+
 const units={kg:{group:'mass',factor:1000},g:{group:'mass',factor:1},l:{group:'volume',factor:1000},ml:{group:'volume',factor:1},Stk:{group:'piece',factor:1},m:{group:'length',factor:100},cm:{group:'length',factor:1}};
 const categories=['Gießmasse','Pigmente / Farbe','Versiegelung','Form / Zubehör','Verpackung','Sonstiges'];
-const fresh=()=>({version:1,materials:[],products:[],calculations:[]});
+const fresh=()=>({version:1,materials:[],products:[],calculations:[],logo:''});
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=v=>Number.isFinite(v)?new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(v):'–';
@@ -20,7 +301,7 @@ const unitCost=m=>m.packageCost/m.packageQty;
 let data=fresh(), storageProblem='', page='home', editor=null, dirty=false, toastTimer;
 function assert(val,msg){if(!val)throw new Error(msg);}
 function validate(raw){
-  assert(raw&&raw.version===1&&Array.isArray(raw.materials)&&Array.isArray(raw.products)&&Array.isArray(raw.calculations),'Keine gültige Tonwerk-Sicherung (Version 1).');
+  assert(raw&&raw.version===1&&Array.isArray(raw.materials)&&Array.isArray(raw.products)&&Array.isArray(raw.calculations),'Keine gültige Gipswerk-Sicherung (Version 1).');
   const string=(v,max=1000)=>{assert(typeof v==='string'&&v.length<=max,'Ungültiger Text in der Datei.');return v;};
   const number=(v,min=0,max=1e12)=>{assert(typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max,'Ungültige Zahl in der Datei.');return v;};
   const id=v=>{const s=string(v,150);assert(s.length>0&&/^[a-zA-Z0-9_-]+$/.test(s),'Ungültige Datensatz-ID.');return s;};
@@ -29,7 +310,8 @@ function validate(raw){
   const textName=v=>{const s=string(v,200).trim();assert(s.length,'Ein Name fehlt.');return s;};
   const material=unique(arr(raw.materials).map(m=>{assert(m&&Object.hasOwn(units,m.unit),'Ungültige Materialeinheit.');return {id:id(m.id),name:textName(m.name),category:string(m.category,100),supplier:string(m.supplier??'',200),unit:m.unit,packageQty:number(m.packageQty,1e-9),packageCost:number(m.packageCost),stock:number(m.stock),minStock:number(m.minStock),notes:string(m.notes??''),updated:string(m.updated??'',100)};}));
   function calc(c,product){assert(c&&['markup','margin'].includes(c.priceMode),'Ungültige Preisart.');const o={id:id(c.id),name:textName(c.name),notes:string(c.notes??''),good:number(c.good,1,1e9),hours:number(c.hours),hourly:number(c.hourly),overhead:number(c.overhead),priceMode:c.priceMode,priceRate:number(c.priceRate,0,c.priceMode==='margin'?99.99:10000),tax:number(c.tax,0,100),lines:unique(arr(c.lines).map(l=>{assert(l&&Object.hasOwn(units,l.unit),'Ungültige Verbrauchseinheit.');let m=material.find(m=>m.id===l.materialId);assert(m&&compatible(m.unit,l.unit),'Material in einer Kalkulation fehlt oder hat eine falsche Einheit.');return{id:id(l.id),materialId:id(l.materialId),amount:number(l.amount,1e-9),unit:l.unit};})),extras:unique(arr(c.extras).map(e=>({id:id(e.id),name:textName(e.name),cost:number(e.cost)}))),updated:string(c.updated??'',100)};assert(Number.isInteger(o.good),'Stückzahl muss ganzzahlig sein.');if(product){o.sku=string(c.sku??'',100);o.stock=number(c.stock,0,1e9);assert(Number.isInteger(o.stock),'Produktbestand muss ganzzahlig sein.');}return o;}
-  return {version:1,materials:material,products:unique(arr(raw.products).map(c=>calc(c,true))),calculations:unique(arr(raw.calculations).map(c=>calc(c,false)))};
+  const logo=raw.logo??'';assert(typeof logo==='string'&&logo.length<=800000&&(!logo||/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(logo)),'Ungültiges Werkstattlogo in der Sicherung.');
+  return {version:1,materials:material,products:unique(arr(raw.products).map(c=>calc(c,true))),calculations:unique(arr(raw.calculations).map(c=>calc(c,false))),logo};
 }
 try{const raw=localStorage.getItem(KEY);if(raw)data=validate(JSON.parse(raw));}catch(e){storageProblem='Lokale Daten konnten nicht gelesen werden. Bitte eine gültige Sicherung importieren (vorhandene Daten werden nicht automatisch überschrieben).';}
 function persist(next,replace=false){
@@ -50,10 +332,49 @@ const empty=(icon,title,desc,action)=>`<div class="empty"><span class="tile-icon
 const notice=()=>storageProblem?`<div class="notice">${esc(storageProblem)} ${goBtn('Datensicherung öffnen','backup')}</div>`:'';
 function nav(target){if(dirty&&!confirm('Ungespeicherte Änderungen verwerfen?'))return;page=target;editor=null;dirty=false;render();window.scrollTo(0,0);$('#main').focus({preventScroll:true});}
 function render(){document.querySelectorAll('[data-go]').forEach(x=>{x.classList.toggle('active',x.dataset.go===page);if(x.matches('nav button, footer button')){if(x.dataset.go===page)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');}});const main=$('#main');let html='';if(editor){html=editor.type==='materials'?materialForm(editor.value):calcForm(editor.value,editor.type==='products');}else{html=({home:home,materials:materialsPage,products:()=>catalogPage(true),calculations:()=>catalogPage(false),backup:backupPage}[page]||home)();}main.innerHTML=notice()+html;if(editor){if(editor.type==='materials')updateMaterialPreview();else updateSummary();}}
-function home(){const inventory=data.materials.reduce((s,m)=>s+m.stock*unitCost(m),0),stock=data.products.reduce((s,p)=>s+p.stock,0);return `<p class="eyebrow">Deine Werkstatt</p>${head('Willkommen bei Tonwerk','Material, Bestand und Herstellungskosten im Blick behalten.')}<div class="metrics"><div class="metric"><small>Materialien</small><strong>${data.materials.length}</strong></div><div class="metric"><small>Fertige Produkte im Bestand</small><strong>${qty(stock)} Stk.</strong></div><div class="metric"><small>Materialbestand · Wert</small><strong>${eur(inventory)}</strong></div></div><h2>Arbeitsbereiche</h2><div class="launch-grid"><button class="launch" data-go="materials"><span class="tile-icon" aria-hidden="true">▤</span><strong>Materialien</strong><p>Gießmasse, Pigmente, Zubehör und Preise erfassen. Bestände kontrollieren.</p><span class="go">Material verwalten →</span></button><button class="launch" data-go="products"><span class="tile-icon" aria-hidden="true">◫</span><strong>Endprodukte</strong><p>Produkte mit Rezeptur, Herstellkosten und Stückbestand verwalten.</p><span class="go">Produkte verwalten →</span></button><button class="launch" data-go="calculations"><span class="tile-icon" aria-hidden="true">€</span><strong>Kalkulation</strong><p>Material und eigene Kosten kombinieren, Stückkosten und Verkaufspreis berechnen.</p><span class="go">Kalkulation öffnen →</span></button></div><div class="safe-strip"><div><strong>Deine Geschäftsdaten bleiben im Browser.</strong><p>Kein Konto und keine Cloud. Sichere deine Daten regelmäßig als JSON-Datei.</p></div>${goBtn('Datensicherung','backup')}</div>`;}
+function logoPanel(){
+  return `<div class="workspace-logo">${data.logo?`<img class="workspace-logo-image" src="${esc(data.logo)}" alt="Individuelles Werkstattlogo"><div class="logo-actions">${btn('Logo ändern','choose-logo','','secondary small')}${btn('Entfernen','remove-logo','','ghost small')}</div>`:`${btn('+ Eigenes Logo','choose-logo','','secondary small')}`}<input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" aria-label="Werkstattlogo auswählen"></div>`;
+}
+async function loadLogo(file){
+  if(!file)return;
+  try{
+    assert(['image/jpeg','image/png','image/webp'].includes(file.type),'Bitte ein JPG-, PNG- oder WebP-Bild auswählen.');
+    assert(file.size<=12e6,'Das Bild darf maximal 12 MB groß sein.');
+    const src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Bild konnte nicht gelesen werden.'));reader.readAsDataURL(file);});
+    const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Bild kann nicht geöffnet werden.'));image.src=src;});
+    const scale=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight));
+    const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+    const ctx=canvas.getContext('2d');assert(ctx,'Bild konnte nicht verarbeitet werden.');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    let logo=canvas.toDataURL('image/jpeg',.88);if(logo.length>800000)logo=canvas.toDataURL('image/jpeg',.68);assert(logo.length<=800000,'Bild ist zu groß. Bitte ein kleineres Bild verwenden.');
+    if(change(d=>d.logo=logo,'Werkstattlogo gespeichert.')){if(!editor)render();}
+  }catch(e){notify(e.message,true);}
+}
+function home(){const inventory=data.materials.reduce((s,m)=>s+m.stock*unitCost(m),0),stock=data.products.reduce((s,p)=>s+p.stock,0);return `<p class="eyebrow">Deine Werkstatt</p>${head('Willkommen bei Gipswerk','Material, Bestand und Herstellungskosten im Blick behalten.',logoPanel())}<div class="metrics"><div class="metric"><small>Materialien</small><strong>${data.materials.length}</strong></div><div class="metric"><small>Fertige Produkte im Bestand</small><strong>${qty(stock)} Stk.</strong></div><div class="metric"><small>Materialbestand · Wert</small><strong>${eur(inventory)}</strong></div></div><h2>Arbeitsbereiche</h2><div class="launch-grid"><button class="launch" data-go="materials"><span class="tile-icon" aria-hidden="true">▤</span><strong>Materialien</strong><p>Gießmasse, Pigmente, Zubehör und Preise erfassen. Bestände kontrollieren.</p><span class="go">Material verwalten →</span></button><button class="launch" data-go="products"><span class="tile-icon" aria-hidden="true">◫</span><strong>Endprodukte</strong><p>Produkte mit Rezeptur, Herstellkosten und Stückbestand verwalten.</p><span class="go">Produkte verwalten →</span></button><button class="launch" data-go="calculations"><span class="tile-icon" aria-hidden="true">€</span><strong>Kalkulation</strong><p>Material und eigene Kosten kombinieren, Stückkosten und Verkaufspreis berechnen.</p><span class="go">Kalkulation öffnen →</span></button></div><div class="safe-strip"><div><strong>Deine Geschäftsdaten bleiben im Browser.</strong><p>Kein Konto und keine Cloud. Sichere deine Daten regelmäßig als JSON-Datei.</p></div>${goBtn('Datensicherung','backup')}</div>`;}
 function materialsPage(){let sorted=[...data.materials].sort((a,b)=>a.name.localeCompare(b.name,'de'));const low=sorted.filter(m=>m.stock<=m.minStock).length;return `${head('Materialien','Einkaufspreise und verfügbare Mengen verwalten.',btn('+ Material','new-material'))}${sorted.length?`<div class="metrics"><div class="metric"><small>Materialpositionen</small><strong>${sorted.length}</strong></div><div class="metric"><small>Am oder unter Mindestbestand</small><strong>${low}</strong></div><div class="metric"><small>Bestandswert (aktuelle Preise)</small><strong>${eur(sorted.reduce((s,m)=>s+m.stock*unitCost(m),0))}</strong></div></div><div class="toolbar"><input id="filter" type="search" placeholder="Material suchen …" aria-label="Material suchen"></div><div class="cardlist" id="items">${sorted.map(m=>`<article class="item-card" data-search="${esc((m.name+' '+m.category+' '+m.supplier).toLowerCase())}"><div><h3>${esc(m.name)}</h3><p>${esc(m.category)}${m.supplier?' · '+esc(m.supplier):''}</p><p><span class="pill ${m.stock<=m.minStock?'warn':''}">${m.stock<=m.minStock?'Bestand prüfen':'Auf Lager'}</span></p></div><div class="item-values"><div><small>Einzelkosten</small><strong>${precise(unitCost(m))} / ${esc(m.unit)}</strong></div><div><small>Bestand</small><strong>${qty(m.stock)} ${esc(m.unit)}</strong></div><div><small>Bestandswert</small><strong>${eur(m.stock*unitCost(m))}</strong></div></div><div class="row-actions">${btn('Bearbeiten','edit-material',m.id,'secondary small')}${btn('Bestand ±','stock-material',m.id,'secondary small')}${btn('Löschen','delete-material',m.id,'danger small')}</div></article>`).join('')}</div><p id="no-results" class="muted hidden">Keine passenden Materialien.</p>`:empty('▤','Noch keine Materialien','Erfasse dein erstes Material mit Gebindegröße, Einkaufspreis und Bestand.',btn('+ Material anlegen','new-material'))}`;}
+function priceCatalogPanel(){
+  const grouped=categories.map(category=>{const items=PRICE_CATALOG.filter(p=>p.category===category);return items.length?`<optgroup label="${esc(category)}">${items.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${qty(p.packageQty)} ${esc(p.unit)} · ${eur(p.packageCost)} · ${esc(p.supplier)}</option>`).join('')}</optgroup>`:'';}).join('');
+  return `<div class="panel"><div class="section-top"><h2>Preisvorlagen</h2><span class="pill">${PRICE_CATALOG.length} Vorlagen</span></div><p class="hint">Öffentlich gelistete Richtpreise, Stand ${PRICE_DATE}. Bruttopreise ohne eingerechneten Versand. Bitte aktuellen Einkaufspreis prüfen.</p><div class="field"><label for="price-template">Material auswählen (optional)</label><select id="price-template"><option value="">Material manuell erfassen …</option>${grouped}</select></div><div id="price-template-preview" class="hidden spaced" aria-live="polite"></div><div class="actions"><button type="button" class="btn secondary" data-action="apply-price-template" id="apply-price-template" disabled>Vorlage übernehmen</button></div></div>`;
+}
+function selectedPriceTemplate(){return PRICE_CATALOG.find(p=>p.id===$('#price-template')?.value);}
+function updatePriceTemplate(){
+  const p=selectedPriceTemplate(),preview=$('#price-template-preview'),apply=$('#apply-price-template');
+  if(!preview||!apply)return;
+  apply.disabled=!p;preview.classList.toggle('hidden',!p);
+  if(!p){preview.innerHTML='';return;}
+  preview.innerHTML=`<div class="inline-preview"><span>${esc(p.supplier)} · ${qty(p.packageQty)} ${esc(p.unit)}<br>je ${esc(p.unit)}: ${precise(p.packageCost/p.packageQty)}</span><strong>${eur(p.packageCost)}</strong></div><p class="hint">${p.detail?esc(p.detail)+' · ':''}<a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">Preisquelle öffnen</a> · Stand ${PRICE_DATE}</p>`;
+}
+function applyPriceTemplate(){
+  const p=selectedPriceTemplate(),f=$('#material-form');
+  if(!p||!f||editor?.type!=='materials'||editor.value.id)return;
+  if((getForm(f,'name').trim()||num(getForm(f,'stock'))>0)&&!confirm('Materialdaten durch diese Vorlage ersetzen? Vorhandene Bestandsangaben werden auf 0 gesetzt.'))return;
+  const fields={name:p.name,category:p.category,supplier:p.supplier,unit:p.unit,packageQty:p.packageQty,packageCost:p.packageCost,stock:0,minStock:0,notes:`Preisvorlage · ${p.supplier}, Stand ${PRICE_DATE}. Veröffentlichter Bruttopreis, Versand nicht eingerechnet. ${p.detail?p.detail+' ':''}Quelle: ${p.source}`};
+  for(const [key,value] of Object.entries(fields))f.elements.namedItem(key).value=String(value);
+  dirty=true;updateMaterialPreview();
+  notify('Vorlage übernommen. Bitte aktuellen Preis und tatsächlichen Bestand prüfen.');
+  f.elements.namedItem('name')?.focus();
+}
 function materialForm(m){return `${head(m.id?'Material bearbeiten':'Material anlegen','Gib Preis und Menge auf derselben Kostenbasis ein. Verwende entweder gezahlte Bruttobeträge oder Nettobeträge, wenn du Vorsteuer abziehen kannst.')}
-<form id="material-form"><div class="panel"><h2>Materialdaten</h2><div class="field-grid">${field('Materialname','name',m.name,{required:true,extra:'maxlength="200"',placeholder:'z. B. Gießpulver weiß'})}${selectField('Kategorie','category',option(categories.includes(m.category)?categories:[...categories,m.category],m.category))}${field('Lieferant (optional)','supplier',m.supplier,{extra:'maxlength="200"'})}${selectField('Lager- und Einkaufseinheit','unit',unitOptions(m.unit),m.id?'disabled':'')}${m.id?'<p class="hint span-all">Die Einheit bleibt bei einem bestehenden Material unverändert, damit Rezepturen korrekt bleiben.</p>':''}</div></div><div class="panel"><h2>Einkauf und Bestand</h2><div class="field-grid">${field('Gebindegröße','packageQty',m.packageQty,{type:'number',min:0.000000001,step:'any',required:true,hint:'Menge pro gekauftem Gebinde in gewählter Einheit.'})}${field('Preis pro Gebinde (€)','packageCost',m.packageCost,{type:'number',min:0,required:true})}${field('Aktueller Bestand','stock',m.stock,{type:'number',min:0,required:true,hint:'Gesamtmenge in der gewählten Einheit.'})}${field('Mindestbestand','minStock',m.minStock,{type:'number',min:0,required:true})}<div class="inline-preview span-all"><span>Berechneter Preis je Einheit</span><strong id="unit-preview">–</strong></div>${notesField(m.notes)}</div></div><div class="form-footer"><div class="actions">${btn('Abbrechen','cancel','','secondary')}<button class="btn" type="submit">Material speichern</button></div></div></form>`;}
+<form id="material-form">${m.id?'':priceCatalogPanel()}<div class="panel"><h2>Materialdaten</h2><div class="field-grid">${field('Materialname','name',m.name,{required:true,extra:'maxlength="200"',placeholder:'z. B. Gießpulver weiß'})}${selectField('Kategorie','category',option(categories.includes(m.category)?categories:[...categories,m.category],m.category))}${field('Lieferant (optional)','supplier',m.supplier,{extra:'maxlength="200"'})}${selectField('Lager- und Einkaufseinheit','unit',unitOptions(m.unit),m.id?'disabled':'')}${m.id?'<p class="hint span-all">Die Einheit bleibt bei einem bestehenden Material unverändert, damit Rezepturen korrekt bleiben.</p>':''}</div></div><div class="panel"><h2>Einkauf und Bestand</h2><div class="field-grid">${field('Gebindegröße','packageQty',m.packageQty,{type:'number',min:0.000000001,step:'any',required:true,hint:'Menge pro gekauftem Gebinde in gewählter Einheit.'})}${field('Preis pro Gebinde (€)','packageCost',m.packageCost,{type:'number',min:0,required:true})}${field('Aktueller Bestand','stock',m.stock,{type:'number',min:0,required:true,hint:'Gesamtmenge in der gewählten Einheit.'})}${field('Mindestbestand','minStock',m.minStock,{type:'number',min:0,required:true})}<div class="inline-preview span-all"><span>Berechneter Preis je Einheit</span><strong id="unit-preview">–</strong></div>${notesField(m.notes)}</div></div><div class="form-footer"><div class="actions">${btn('Abbrechen','cancel','','secondary')}<button class="btn" type="submit">Material speichern</button></div></div></form>`;}
 function updateMaterialPreview(){const f=$('#material-form');if(!f)return;const q=num(f.packageQty.value),p=num(f.packageCost.value);$('#unit-preview').textContent=q>0&&p>=0?precise(p/q)+' / '+f.unit.value:'–';}
 function template(product=false){return {id:'',name:'',notes:'',good:1,hours:0,hourly:0,overhead:0,priceMode:'markup',priceRate:0,tax:0,lines:[],extras:[],updated:'',...(product?{sku:'',stock:0}:{})};}
 function totals(c){let mat=0,invalid=false;for(const l of c.lines){const m=data.materials.find(m=>m.id===l.materialId);const consumed=m?convert(num(l.amount),l.unit,m.unit):NaN;if(!m||!Number.isFinite(consumed)||consumed<0){invalid=true;continue;}mat+=consumed*unitCost(m);}const extras=c.extras.reduce((s,l)=>s+Math.max(0,num(l.cost)||0),0),labor=(num(c.hours)||0)*(num(c.hourly)||0),overhead=num(c.overhead)||0;const total=mat+extras+labor+overhead;const good=num(c.good),piece=good>0?total/good:NaN,rate=num(c.priceRate),tax=num(c.tax),net=c.priceMode==='margin'?(rate>=0&&rate<100?piece/(1-rate/100):NaN):piece*(1+rate/100),gross=net*(1+tax/100);return {mat,extras,labor,overhead,total,piece,net,gross,invalid};}
@@ -64,13 +385,13 @@ function extraHtml(e){return `<div class="line-item free" data-extra="${e.id}"><
 function calcForm(c,product){return `${head(product?(c.id?'Produkt bearbeiten':'Produkt anlegen'):(c.id?'Kalkulation bearbeiten':'Neue Kalkulation'),product?'Erfasse Produktdaten und die Kosten einer vollständigen Produktionscharge.':'Kalkuliere ein einzelnes Stück oder eine ganze Charge – auch ohne angelegte Materialien.')}
 <form id="calc-form"><div class="calc-layout"><div><div class="panel"><h2>${product?'Produktdaten':'Grunddaten'}</h2><div class="field-grid">${field(product?'Produktname':'Bezeichnung','name',c.name,{required:true,extra:'maxlength="200"',placeholder:'z. B. Keramikschale rund',cls:product?'':'span-all'})}${product?field('Artikelnummer (optional)','sku',c.sku,{extra:'maxlength="100"'}):''}${field('Gute Stückzahl je Charge','good',c.good,{type:'number',min:1,step:1,required:true,hint:'Nur verkaufsfähige Stücke. Ausschusskosten auf diese verteilen.'})}${product?field('Fertige Stücke auf Lager','stock',c.stock,{type:'number',min:0,step:1,required:true}):''}${notesField(c.notes)}</div></div><div class="panel"><div class="section-top"><h2>Materialverbrauch</h2>${btn('+ Material','add-line','','secondary small')}</div><p class="hint">Verbrauch für die gesamte Charge, z. B. 250 g Gießmasse. Der aktuelle Materialpreis wird automatisch umgerechnet.</p><div id="material-lines">${c.lines.map(lineHtml).join('')||'<p class="muted hint">Noch keine Materialpositionen.</p>'}</div>${!data.materials.length?'<div class="notice">Die Materialdatenbank ist leer. Du kannst dennoch frei eingegebene Kosten verwenden.</div>':''}</div><div class="panel"><div class="section-top"><h2>Weitere Kosten</h2>${btn('+ Position','add-extra','','secondary small')}</div><p class="hint">Kosten für die ganze Charge, z. B. Formenverschleiß, Versiegelung oder Verpackung, sofern sie nicht bereits als Material erfasst sind.</p><div id="extra-lines">${c.extras.map(extraHtml).join('')||'<p class="muted hint">Noch keine zusätzlichen Positionen.</p>'}</div><div class="keyline"></div><div class="field-grid">${field('Arbeitszeit (Stunden)','hours',c.hours,{type:'number',min:0,required:true,hint:'z. B. 0,25 für 15 Minuten'})}${field('Stundenlohn (€)','hourly',c.hourly,{type:'number',min:0,required:true})}${field('Sonstige Gemeinkosten (€ / Charge)','overhead',c.overhead,{type:'number',min:0,required:true,cls:'span-all',hint:'Optionaler Anteil für Raum, Strom, Werkzeuge usw.; nicht doppelt erfassen.'})}</div></div><div class="panel"><h2>Verkaufspreis (optional)</h2><div class="field-grid">${selectField('Berechnungsart','priceMode',`<option value="markup" ${c.priceMode==='markup'?'selected':''}>Aufschlag auf Kosten</option><option value="margin" ${c.priceMode==='margin'?'selected':''}>Marge vom Verkaufspreis</option>`)}${field('Aufschlag / Marge (%)','priceRate',c.priceRate,{type:'number',min:0,required:true})}${field('Umsatzsteuer zusätzlich (%)','tax',c.tax,{type:'number',min:0,max:100,required:true,cls:'span-all',hint:'0 % voreingestellt. Nur bei Bedarf einen passenden Satz eintragen.'})}</div><p class="hint">Aufschlag: Kosten × (1 + Prozentsatz). Marge: Kosten ÷ (1 − Prozentsatz). Die Marge muss unter 100 % liegen.</p></div></div><aside class="summary" id="summary" aria-live="polite"></aside></div><div class="form-footer"><div class="actions">${btn('Abbrechen','cancel','','secondary')}<button type="submit" class="btn">${product?'Produkt':'Kalkulation'} speichern</button></div></div></form>`;}
 function updateSummary(){if(!editor||editor.type==='materials')return;const c=editor.value,t=totals(c);for(const l of c.lines){let m=data.materials.find(m=>m.id===l.materialId);let el=document.getElementById('total-'+l.id);if(el)el.textContent=m?`Materialkosten: ${eur(convert(num(l.amount),l.unit,m.unit)*unitCost(m))}`:'Material auswählen';}const sum=$('#summary');if(!sum)return;sum.innerHTML=`<div class="panel"><h2>Ergebnis</h2><div class="total"><span>Herstellkosten pro gutem Stück</span><strong>${eur(t.piece)}</strong><span>bei ${qty(num(c.good))} Stück je Charge</span></div><div class="sum-row"><span>Material</span><strong>${eur(t.mat)}</strong></div><div class="sum-row"><span>Weitere Kosten</span><strong>${eur(t.extras)}</strong></div><div class="sum-row"><span>Arbeitszeit</span><strong>${eur(t.labor)}</strong></div><div class="sum-row"><span>Gemeinkosten</span><strong>${eur(t.overhead)}</strong></div><div class="sum-row em"><span>Gesamtkosten Charge</span><strong>${eur(t.total)}</strong></div><div class="sum-row"><span>Preis vor zusätzlicher USt / Stk.</span><strong>${eur(t.net)}</strong></div><div class="sum-row em"><span>Preisvorschlag / Stk.</span><strong>${eur(t.gross)}</strong></div>${t.invalid?'<p class="notice">Eine Materialposition ist unvollständig.</p>':''}<p class="hint">Alle Werte basieren auf deinen eingegebenen Kosten; Summen werden intern ungerundet berechnet.</p></div>`;const r=$('#priceRate');if(r)r.max=c.priceMode==='margin'?'99.99':'10000';}
-function backupPage(){return `${head('Datensicherung','Exportiere und importiere sämtliche Materialien, Produkte und Kalkulationen.')}<div class="backup-grid"><div class="panel"><span class="tile-icon" aria-hidden="true">↓</span><h2>Sicherung herunterladen</h2><p>Erstellt eine JSON-Datei mit dem aktuellen Datenbestand. Bewahre sie außerhalb von GitHub an einem sicheren Ort auf.</p>${btn('JSON exportieren','export','','fullwidth')}</div><div class="panel"><span class="tile-icon" aria-hidden="true">↑</span><h2>Sicherung wiederherstellen</h2><p>Wähle eine mit Tonwerk erstellte JSON-Datei aus. Der Import ersetzt alle aktuellen Daten dieses Browsers.</p><input type="file" id="import-file" accept=".json,application/json" aria-label="JSON-Sicherung auswählen"><div class="actions fullwidth">${btn('Importieren','import','','fullwidth secondary')}</div></div></div><div class="panel"><h2>So funktioniert die lokale Speicherung</h2><ul><li>Deine Eingaben werden im lokalen Speicher dieses Browsers gespeichert. Es gibt keine Übertragung an unsere App-Server oder GitHub.</li><li>Computer und Telefon sowie unterschiedliche Browser haben jeweils einen eigenen Datenbestand. Übertrage ihn bei Bedarf mit Export und Import.</li><li>Beim Löschen von Browserdaten, im privaten Modus oder bei einem Gerätewechsel können Daten verloren gehen.</li><li>Die Daten und Sicherungsdateien sind nicht verschlüsselt. Schütze dein Gerät und teile Sicherungsdateien nur mit berechtigten Personen. Lege Sicherungen niemals in ein öffentliches GitHub-Repository.</li></ul></div><div class="panel danger-zone"><h2>Lokale Daten löschen</h2><p class="sub">Entfernt alle Materialien, Produkte und Kalkulationen aus diesem Browser. Eine Sicherungsdatei bleibt unverändert.</p><div class="actions">${btn('Alle Daten löschen','reset','','danger')}</div></div>`;}
+function backupPage(){return `${head('Datensicherung','Exportiere und importiere sämtliche Materialien, Produkte, Kalkulationen und dein Werkstattlogo.')}<div class="backup-grid"><div class="panel"><span class="tile-icon" aria-hidden="true">↓</span><h2>Sicherung herunterladen</h2><p>Erstellt eine JSON-Datei mit dem aktuellen Datenbestand und deinem optionalen Werkstattlogo. Bewahre sie außerhalb von GitHub an einem sicheren Ort auf.</p>${btn('JSON exportieren','export','','fullwidth')}</div><div class="panel"><span class="tile-icon" aria-hidden="true">↑</span><h2>Sicherung wiederherstellen</h2><p>Wähle eine mit Gipswerk erstellte JSON-Datei aus. Der Import ersetzt alle aktuellen Daten dieses Browsers.</p><input type="file" id="import-file" accept=".json,application/json" aria-label="JSON-Sicherung auswählen"><div class="actions fullwidth">${btn('Importieren','import','','fullwidth secondary')}</div></div></div><div class="panel"><h2>So funktioniert die lokale Speicherung</h2><ul><li>Deine Eingaben werden im lokalen Speicher dieses Browsers gespeichert. Es gibt keine Übertragung an unsere App-Server oder GitHub.</li><li>Computer und Telefon sowie unterschiedliche Browser haben jeweils einen eigenen Datenbestand. Übertrage ihn bei Bedarf mit Export und Import.</li><li>Beim Löschen von Browserdaten, im privaten Modus oder bei einem Gerätewechsel können Daten verloren gehen.</li><li>Die Daten und Sicherungsdateien sind nicht verschlüsselt. Schütze dein Gerät und teile Sicherungsdateien nur mit berechtigten Personen. Lege Sicherungen niemals in ein öffentliches GitHub-Repository.</li></ul></div><div class="panel danger-zone"><h2>Lokale Daten löschen</h2><p class="sub">Entfernt alle Materialien, Produkte und Kalkulationen aus diesem Browser. Eine Sicherungsdatei bleibt unverändert.</p><div class="actions">${btn('Alle Daten löschen','reset','','danger')}</div></div>`;}
 function start(type,value){if(dirty&&!confirm('Ungespeicherte Änderungen verwerfen?'))return;page=type;editor={type,value:clone(value)};dirty=false;render();window.scrollTo(0,0);$('#main').focus({preventScroll:true});}
 const getBy=(type,id)=>data[type].find(x=>x.id===id);
 function deleteItem(type,id){const x=getBy(type,id);if(!x)return;if(type==='materials'&&[...data.products,...data.calculations].some(c=>c.lines.some(l=>l.materialId===id))){notify('Dieses Material wird noch in Rezepturen oder Kalkulationen verwendet.',true);return;}if(!confirm(`„${x.name}“ wirklich löschen?`))return;if(change(d=>d[type]=d[type].filter(x=>x.id!==id),'Gelöscht.'))render();}
 function stockChange(type,id){const item=getBy(type,id);if(!item)return;const u=type==='materials'?item.unit:'Stk';const v=prompt(`Bestand von „${item.name}“: ${qty(item.stock)} ${u}.\n\nBestandsänderung eingeben, z. B. 5 für Zugang oder -2 für Abgang (${u}):`,'');if(v===null)return;if(!v.trim()){notify('Bitte eine Menge eingeben.',true);return;}const n=num(v);if(!Number.isFinite(n)||(type==='products'&&!Number.isInteger(n))||item.stock+n< -1e-8){notify('Ungültige Menge – ein negativer Bestand ist nicht möglich.',true);return;}if(change(d=>{const x=d[type].find(x=>x.id===id);x.stock=Math.max(0,rnd(x.stock+n));x.updated=iso();},'Bestand aktualisiert.'))render();}
 function produce(id){const p=getBy('products',id);if(!p)return;const consumption=new Map();for(const line of p.lines){const m=getBy('materials',line.materialId);if(!m){notify('Ein Material fehlt.',true);return;}consumption.set(m.id,(consumption.get(m.id)||0)+convert(line.amount,line.unit,m.unit));}const missing=[...consumption].filter(([id,n])=>getBy('materials',id).stock+1e-8<n);if(missing.length){notify('Nicht genügend Bestand: '+missing.map(([id,n])=>`${getBy('materials',id).name} (fehlen ${qty(n-getBy('materials',id).stock)} ${getBy('materials',id).unit})`).join(', ')+'.',true);return;}const answer=prompt(`Eine vollständige Charge „${p.name}“ buchen.\n\nWie viele verkaufsfähige Stücke wurden tatsächlich hergestellt?\nMaterialverbrauch laut Rezeptur wird vollständig abgezogen.`,String(p.good));if(answer===null)return;const n=num(answer);if(!answer.trim()||!Number.isInteger(n)||n<0){notify('Bitte eine gültige ganze Stückzahl eingeben.',true);return;}const listing=[...consumption].map(([id,q])=>{const m=getBy('materials',id);return `− ${qty(q)} ${m.unit} ${m.name}`;}).join('\n')||'Keine Materialien hinterlegt.';if(!confirm(`Produktion verbindlich buchen?\n\n${listing}\n+ ${n} Stk. ${p.name}`))return;if(change(d=>{for(const [id,q] of consumption){const m=d.materials.find(m=>m.id===id);m.stock=Math.max(0,rnd(m.stock-q));m.updated=iso();}const product=d.products.find(x=>x.id===p.id);product.stock+=n;product.updated=iso();},'Produktionscharge gebucht.'))render();}
-function exportData(){if(storageProblem){notify('Die Daten konnten nicht gelesen werden; ein Export wäre unvollständig.',true);return;}const content=JSON.stringify({...data,exportedAt:iso()},null,2);const blob=new Blob([content],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='tonwerk-sicherung-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);notify('Sicherungsdatei erstellt.');}
+function exportData(){if(storageProblem){notify('Die Daten konnten nicht gelesen werden; ein Export wäre unvollständig.',true);return;}const content=JSON.stringify({...data,exportedAt:iso()},null,2);const blob=new Blob([content],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='gipswerk-sicherung-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);notify('Sicherungsdatei erstellt.');}
 async function importData(){const f=$('#import-file')?.files?.[0];if(!f){notify('Bitte eine JSON-Datei auswählen.',true);return;}try{assert(f.size<=20e6,'Die Datei ist größer als 20 MB.');const checked=validate(JSON.parse(await f.text()));if(!confirm(`Sicherung mit ${checked.materials.length} Materialien, ${checked.products.length} Produkten und ${checked.calculations.length} Kalkulationen importieren?\n\nDie vorhandenen Daten werden vollständig ersetzt. Vorherigen Bestand ggf. exportieren.`))return;if(persist(checked,true)){notify('Sicherung wiederhergestellt.');render();}}catch(e){notify('Import nicht möglich: '+e.message,true);}}
 function refreshLines(kind){const c=editor.value;if(kind==='material')$('#material-lines').innerHTML=c.lines.map(lineHtml).join('')||'<p class="muted hint">Noch keine Materialpositionen.</p>';else $('#extra-lines').innerHTML=c.extras.map(extraHtml).join('')||'<p class="muted hint">Noch keine zusätzlichen Positionen.</p>';updateSummary();}
 function getForm(form,key){return form.elements.namedItem(key)?.value??'';}
@@ -78,6 +399,9 @@ function saveMaterial(f){const prev=editor.value;const item={id:prev.id||uid(),n
 function normalizeCalc(c){const out=clone(c);out.id=out.id||uid();out.name=out.name.trim();out.notes=out.notes.trim();out.updated=iso();for(const k of ['good','hours','hourly','overhead','priceRate','tax','stock'])if(k in out)out[k]=num(out[k]);out.lines=out.lines.map(l=>({...l,amount:num(l.amount)}));out.extras=out.extras.map(e=>({...e,name:e.name.trim(),cost:num(e.cost)}));return out;}
 function saveCalc(){const type=editor.type,c=normalizeCalc(editor.value);if(!c.name){notify('Bitte eine Bezeichnung eingeben.',true);return;}if(c.priceMode==='margin'&&c.priceRate>=100){notify('Die Marge muss unter 100 % liegen.',true);return;}if(change(d=>{const idx=d[type].findIndex(x=>x.id===c.id);if(idx<0)d[type].push(c);else d[type][idx]=c;},type==='products'?'Produkt gespeichert.':'Kalkulation gespeichert.')){editor=null;dirty=false;render();window.scrollTo(0,0);}}
 const actions={
+'choose-logo':()=>$('#logo-file')?.click(),
+'remove-logo':()=>{if(confirm('Werkstattlogo entfernen?')){if(change(d=>d.logo='','Werkstattlogo entfernt.'))render();}},
+'apply-price-template':applyPriceTemplate,
 'new-material':()=>start('materials',{id:'',name:'',category:categories[0],supplier:'',unit:'kg',packageQty:1,packageCost:0,stock:0,minStock:0,notes:''}),
 'edit-material':id=>start('materials',getBy('materials',id)),
 'delete-material':id=>deleteItem('materials',id),
@@ -100,10 +424,11 @@ const actions={
 'reset':()=>{if(confirm('Wirklich alle lokalen Daten löschen? Dies kann nicht rückgängig gemacht werden.')){if(persist(fresh(),true)){notify('Lokale Daten gelöscht.');render();}}}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-go],button[data-action]');if(!b)return;if(b.dataset.go)nav(b.dataset.go);else actions[b.dataset.action]?.(b.dataset.id);});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='filter'){const q=t.value.toLowerCase().trim();let count=0;document.querySelectorAll('#items [data-search]').forEach(x=>{const show=x.dataset.search.includes(q);x.classList.toggle('hidden',!show);if(show)count++;});$('#no-results')?.classList.toggle('hidden',count!==0);return;}if(!editor)return;if(t.closest('#material-form')){dirty=true;updateMaterialPreview();return;}if(!t.closest('#calc-form'))return;const c=editor.value;const line=t.closest('[data-line]'),extra=t.closest('[data-extra]');if(line){const l=c.lines.find(l=>l.id===line.dataset.line);if(l&&t.dataset.lineField){l[t.dataset.lineField]=t.value;if(t.dataset.lineField==='materialId'){const m=getBy('materials',t.value);if(m){l.unit=m.unit;document.getElementById('unit-'+l.id).innerHTML=unitOptions(l.unit,m.unit);}}}}else if(extra){const ex=c.extras.find(x=>x.id===extra.dataset.extra);if(ex&&t.dataset.extraField)ex[t.dataset.extraField]=t.value;}else if(t.name&&Object.hasOwn(c,t.name))c[t.name]=t.value;dirty=true;updateSummary();});
-document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')e.target.dispatchEvent(new Event('input',{bubbles:true}));});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='filter'){const q=t.value.toLowerCase().trim();let count=0;document.querySelectorAll('#items [data-search]').forEach(x=>{const show=x.dataset.search.includes(q);x.classList.toggle('hidden',!show);if(show)count++;});$('#no-results')?.classList.toggle('hidden',count!==0);return;}if(!editor)return;if(t.closest('#material-form')){if(t.id==='price-template'){updatePriceTemplate();return;}dirty=true;updateMaterialPreview();return;}if(!t.closest('#calc-form'))return;const c=editor.value;const line=t.closest('[data-line]'),extra=t.closest('[data-extra]');if(line){const l=c.lines.find(l=>l.id===line.dataset.line);if(l&&t.dataset.lineField){l[t.dataset.lineField]=t.value;if(t.dataset.lineField==='materialId'){const m=getBy('materials',t.value);if(m){l.unit=m.unit;document.getElementById('unit-'+l.id).innerHTML=unitOptions(l.unit,m.unit);}}}}else if(extra){const ex=c.extras.find(x=>x.id===extra.dataset.extra);if(ex&&t.dataset.extraField)ex[t.dataset.extraField]=t.value;}else if(t.name&&Object.hasOwn(c,t.name))c[t.name]=t.value;dirty=true;updateSummary();});
+document.addEventListener('change',e=>{if(e.target.id==='logo-file'){loadLogo(e.target.files?.[0]);return;}if(e.target.tagName==='SELECT')e.target.dispatchEvent(new Event('input',{bubbles:true}));});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='material-form')saveMaterial(e.target);if(e.target.id==='calc-form')saveCalc();});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
 window.addEventListener('storage',e=>{if(e.key!==KEY&&e.key!==null)return;try{const next=localStorage.getItem(KEY);const updated=next?validate(JSON.parse(next)):fresh();data=updated;storageProblem='';if(editor){editor=null;dirty=false;notify('Daten wurden in einem anderen Tab geändert. Die Bearbeitung wurde beendet.',true);}render();}catch(err){storageProblem='Änderung in einem anderen Tab konnte nicht gelesen werden.';render();}});
 render();
 })();
+

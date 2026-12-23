@@ -1,4 +1,4 @@
-# Tonwerk – Keramik Werkstatt
+# Gipswerk – Kaltguss Werkstatt
 
 Eine responsive, statische App zur Inventarisierung und Kalkulation kalt gegossener Keramik. Keine Anmeldung, kein Backend, kein Build-Schritt und keine externen Bibliotheken.
 
@@ -15,9 +15,17 @@ Eine responsive, statische App zur Inventarisierung und Kalkulation kalt gegosse
 - **Kalkulation:** Charge oder Einzelstück; aktuelle Materialpreise, frei benannte Kosten (z. B. Formenverschleiß, Versiegelung), Stundenlohn und Gemeinkosten. Aufschlag oder Marge, optionale zusätzliche Umsatzsteuer. Kalkulationen lassen sich speichern, erneut bearbeiten oder in ein Produkt übernehmen.
 - **Datensicherung:** Exportiert alle gespeicherten Daten als JSON; der Import validiert die Datei und ersetzt nach Bestätigung den lokalen Bestand vollständig. Die App startet ohne Beispieldaten.
 
+## Material-Preisvorlagen
+
+Beim Anlegen eines Materials stehen 25 freiwillige Vorlagen mit öffentlich gelisteten Bruttopreisen zur Auswahl (Recherchestand 23.12.2026, ohne eingerechneten Versand). Hersteller/Händler, Gebinde, Kategorie, Preis und Quellenlink werden angezeigt. Übernahme füllt die Materialfelder vor, setzt den Bestand auf 0 und erfordert weiterhin ausdrückliches Speichern. Bei Bedarf Preis, Kostenbasis und Lagerbestand korrigieren. Die Liste enthält statische Preisbeispiele, keine Live-Preisabfrage; externe Shops werden nur auf ausdrücklichen Klick auf den Quellenlink geöffnet. Vorhandene Materialien werden nicht automatisch verändert.
+
+## Individuelles Werkstattlogo
+
+Über **+ Eigenes Logo** auf der Startseite kann jede Werkstatt ein eigenes JPG-, PNG- oder WebP-Bild (bis 12 MB) auswählen. Gipswerk verkleinert es lokal und speichert es als Bild innerhalb des Browser-Datenbestands, ohne Upload zu GitHub. Das Logo kann jederzeit entfernt oder geändert werden. Es ist Bestandteil der JSON-Sicherung. Die App startet standardmäßig ohne Logo.
+
 ## Daten und Berechnungen
 
-Daten werden ausschließlich im `localStorage` des Browsers unter `tonwerk-keramik-v1` gespeichert. `data-template.json` dokumentiert eine leere Sicherung (Versionsformat 1). Die App lädt diese Datei nicht automatisch und sendet keine Geschäftsdaten an Server. GitHub Pages liefert ausschließlich die statischen App-Dateien. Der veröffentlichten Webseite muss vertraut werden: Wer den auf der gleichen Browser-Origin ausgeführten Code kontrolliert, kann prinzipiell dort gespeicherte Daten lesen. GitHub-Projektseiten eines Accounts teilen üblicherweise dieselbe Origin. Für eine stärkere Isolierung ist ein eigener Hostname oder ein lokal betriebener Webserver sinnvoll. Die gespeicherten Daten und JSON-Sicherungen sind nicht verschlüsselt; andere berechtigte Nutzer des Geräts können darauf zugreifen. Niemals echte Sicherungen in Git committen oder öffentlich teilen.
+Daten werden ausschließlich im `localStorage` des Browsers unter `tonwerk-keramik-v1` gespeichert (der bisherige Schlüssel bleibt nach der Umbenennung erhalten, damit keine Daten verloren gehen). `data-template.json` dokumentiert eine leere Sicherung (Versionsformat 1). Die App lädt diese Datei nicht automatisch und sendet keine Geschäftsdaten an Server. GitHub Pages liefert ausschließlich die statischen App-Dateien. Der veröffentlichten Webseite muss vertraut werden: Wer den auf der gleichen Browser-Origin ausgeführten Code kontrolliert, kann prinzipiell dort gespeicherte Daten lesen. GitHub-Projektseiten eines Accounts teilen üblicherweise dieselbe Origin. Für eine stärkere Isolierung ist ein eigener Hostname oder ein lokal betriebener Webserver sinnvoll. Die gespeicherten Daten und JSON-Sicherungen sind nicht verschlüsselt; andere berechtigte Nutzer des Geräts können darauf zugreifen. Niemals echte Sicherungen in Git committen oder öffentlich teilen.
 
 Der Bestandswert ist Menge × aktueller Einkaufspreis pro Einheit (keine historische Lagerbewertung). Rezepturen referenzieren Material-IDs; bei Änderung eines Materialpreises aktualisieren sich die Kosten aller zugehörigen Kalkulationen. Kosten pro Stück sind die gesamten Chargenkosten geteilt durch gute Stückzahl. Bei 0 tatsächlich guten Stücken kann eine Charge gebucht werden, aber die Kalkulationsmenge muss >0 sein. Freie Kosten und Arbeitszeit werden nicht vom Lager abgebucht. Die Produktionsbuchung verändert ausschließlich Bestandsmengen, nicht die gespeicherte Soll-Rezeptur. Es gibt keine buchhalterische Historie; regelmäßige Sicherungen werden empfohlen.
 
@@ -28,3 +36,4 @@ Browserdaten sind geräte-, profil- und adressgebunden. Sie werden nicht automat
 ## Entwickler-Test
 
 Mit Node.js: `node tests/core.test.cjs`. Prüft die Berechnungs- und Bestandslogik, JSON-Validierung und elementare HTML-Ausgaben ohne Browser.
+
