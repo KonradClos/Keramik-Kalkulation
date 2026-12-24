@@ -4,17 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#25483f">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Gipswerk · Kaltguss Werkstatt</title>
-<link rel="stylesheet" href="styles.css?v=1.2">
-<script src="app.js?v=1.2" defer></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gipswerk">
+<link rel="stylesheet" href="styles.css?v=1.3">
+<script src="app.js?v=1.3" defer></script>
 </head>
 <body>
 <header class="topbar"><div class="top-inner"><button class="brand" data-go="home" aria-label="Zur Startseite"><span class="brand-mark" aria-hidden="true">G</span><span>gipswerk<span class="brand-sub">KALTGUSS WERKSTATT</span></span></button><button class="home-btn" data-go="home"><span aria-hidden="true">⌂</span> Startseite</button></div></header>
-<div class="layout"><nav class="sidebar" aria-label="Hauptnavigation"><button data-go="home"><span aria-hidden="true">⌂</span> Übersicht</button><button data-go="materials"><span aria-hidden="true">▤</span> Materialien</button><button data-go="products"><span aria-hidden="true">◫</span> Endprodukte</button><button data-go="calculations"><span aria-hidden="true">€</span> Kalkulation</button><div class="nav-bottom"><button data-go="backup"><span aria-hidden="true">↓</span> Datensicherung</button><small>Lokale Daten · kein Login</small></div></nav><main id="main" tabindex="-1"></main></div>
+<div class="layout"><nav class="sidebar" aria-label="Hauptnavigation"><button data-go="home"><span aria-hidden="true">⌂</span> Übersicht</button><button data-go="materials"><span aria-hidden="true">▤</span> Materialien</button><button data-go="products"><span aria-hidden="true">◫</span> Endprodukte</button><button data-go="calculations"><span aria-hidden="true">€</span> Kalkulation</button><div class="nav-bottom"><button data-go="settings"><span aria-hidden="true">⚙</span> Einstellungen</button><button data-go="backup"><span aria-hidden="true">↓</span> Datensicherung</button><small>Lokale Daten · kein Login</small></div></nav><main id="main" tabindex="-1"></main></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<footer class="mobile-nav" aria-label="Hauptnavigation"><button data-go="home"><span>⌂</span>Start</button><button data-go="materials"><span>▤</span>Material</button><button data-go="products"><span>◫</span>Produkte</button><button data-go="calculations"><span>€</span>Kalkulation</button><button data-go="backup"><span>↓</span>Sicherung</button></footer>
+<footer class="mobile-nav" aria-label="Hauptnavigation"><button data-go="home"><span>⌂</span>Start</button><button data-go="materials"><span>▤</span>Material</button><button data-go="products"><span>◫</span>Produkte</button><button data-go="calculations"><span>€</span>Kalkulation</button><button data-go="settings"><span>⚙</span>Einstellungen</button></footer>
 </body>
 </html>
+
 
 
